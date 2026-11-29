@@ -1,6 +1,7 @@
 .idea
 
 # Generated files by hugo
+/.hugo/
 /public/
 /resources/_gen/
 /assets/jsconfig.json
