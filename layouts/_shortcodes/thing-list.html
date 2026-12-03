@@ -13,6 +13,6 @@
 
 {{ range $item := $things }}
 <ul>
-  <li><a href="{{ .url }}">{{ default .url .name }}</a>{{ with .description }} - {{.}}{{end}}</li>
+  <li><a href="{{ .url }}">{{ default .url .name }}</a>{{ with .github }} [<a href="{{ . }}">github</a>]{{ end }}{{ with .description }} - {{.}}{{end}}</li>
 </ul>
 {{end}}

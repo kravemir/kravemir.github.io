@@ -40,3 +40,15 @@
   description: Czech and Slovak VPS hosting provider offering fixed-module virtual servers with SSD storage. Suitable when predefined configurations are sufficient, as an alternative to the fully configurable VPS ON option.
   use-cases:
     - "Hosting"
+- type: service
+  url: https://hostkey.com/vps
+  name: HOSTKEY
+  description: VPS hosting provider with virtual servers in European and US locations, offering instant deployment and dedicated resources.
+  use-cases:
+    - "Hosting"
+- type: service
+  url: https://site.eu/
+  name: Site.eu
+  description: European domain registrar and hosting provider offering domain registration, web hosting, email, and website-building services.
+  use-cases:
+    - "Hosting"

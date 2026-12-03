@@ -137,7 +137,8 @@
   description: OCI Runtime that enables Podman, Docker, and Kubernetes to run QEMU-compatible Virtual Machine (VM) images. Run VMs as easily as you run containers. Manage containers and VMs together using the same standard tooling.
   use-cases:
     - "VM Management"
-- url: https://github.com/kebairia/kvmcli
+- url: https://zakariakebairia.com/projects/kvmcli
+  github: https://github.com/zakariakebairia/kvmcli
   name: kvmcli
   description: tool for managing KVM (Kernel-based Virtual Machine) virtual machines. Inspired by Kubernetes’ kubectl, kvmcli provides a declarative way to create, delete, and manage VMs using YAML configuration files.
   use-cases:
@@ -148,7 +149,8 @@
   use-cases:
     - "OS Images"
 - url: https://cloud.pritunl.com/
-- url: https://github.com/systemd/mkosi
+- url: https://mkosi.systemd.io/
+  github: https://github.com/systemd/mkosi
 - url: https://katacontainers.io/
 - url: https://canonical.com/multipass
 - url: https://bootc-dev.github.io/bootc/
@@ -259,7 +261,8 @@
   description: Professional open-source non-linear video editor built from scratch in pure Rust, with source and program monitors, a real timeline, and every trim mode.
   use-cases:
     - "Video Editing"
-- url: https://github.com/sozi-projects/Sozi
+- url: https://sozi.baierouge.fr/
+  github: https://github.com/sozi-projects/Sozi
   name: Sozi
   description: A free, open-source "zooming" presentation editor for SVG documents. Instead of a sequence of slides, a presentation is organized as a succession of viewpoints on a map that you explore.
   use-cases:
@@ -270,12 +273,14 @@
   description: A privacy-focused, local-first, open-source alternative to Notion and Miro. One hyper-fused platform combining rich documents, relational databases, and an infinite whiteboard canvas.
   use-cases:
     - "Knowledge Base"
-- url: https://github.com/ptitSeb/box64
+- url: https://box86.org/
+  github: https://github.com/ptitSeb/box64
   name: Box64
   description: Linux userspace x86_64 emulator with dynamic recompilation, targeted at ARM64, RV64 and LoongArch Linux devices. Enables running x86_64 binaries natively on non-x86 hardware.
   use-cases:
     - "Emulation"
-- url: https://github.com/fosrl/pangolin
+- url: https://pangolin.net/
+  github: https://github.com/fosrl/pangolin
   name: Pangolin
   description: Modern networking and security platform providing secure access and connectivity to apps, infrastructure, and AI workloads. Connect and protect your users with self-hosted or cloud deployment.
   use-cases:
@@ -297,3 +302,33 @@
   description: A private social network for family and friends, and a home for photos and files, running on a small device you own. Self-hosted alternative to cloud social networks.
   use-cases:
     - "Self-hosted Social Network"
+- url: https://www.droidspaces.org
+  github: https://github.com/ravindu644/droidspaces-oss
+  name: Droidspaces
+  description: LXC-like container runtime for Android and Linux that boots full Linux distributions on the host kernel without a virtual machine or CPU emulation.
+  use-cases:
+    - "Container Runtime"
+- url: https://getarcane.app
+  github: https://github.com/getarcaneapp/arcane
+  name: Arcane
+  description: Modern, self-hosted dashboard for managing Docker containers and Compose projects.
+  use-cases:
+    - "Container Management"
+- url: https://yaak.app
+  github: https://github.com/mountain-loop/yaak
+  name: Yaak
+  description: Offline-first desktop API client for REST, GraphQL, WebSocket, SSE, and gRPC, with locally stored workspaces and Git-friendly sharing.
+  use-cases:
+    - "API Client"
+- url: https://bundeck.app
+  github: https://github.com/mikelgmh/BunDeck
+  name: BunDeck
+  description: Open-source Stream Deck alternative for Windows, macOS, and Linux, supporting physical Stream Deck hardware and a local browser or phone panel.
+  use-cases:
+    - "Desktop Automation"
+- url: https://abdenasser.github.io/neohtop/
+  github: https://github.com/Abdenasser/neohtop
+  name: NeoHtop
+  description: Open-source desktop system monitor for macOS, Linux, and Windows, with process trees and live CPU, memory, GPU, storage, and network views.
+  use-cases:
+    - "System Monitoring"
