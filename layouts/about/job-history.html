@@ -1,0 +1,43 @@
+{{- define "main" }}
+
+<article class="post-single">
+  <header class="post-header">
+    <h1>{{ .Title }}</h1>
+    {{- partial "custom_meta.html" . -}}
+  </header>
+
+  <div class="post-content">
+    <table class="job-history-table">
+      <colgroup>
+        <col style="width: 28%">
+        <col>
+      </colgroup>
+      <tbody>
+        {{- range .Params.history }}
+        <tr class="{{ if .current }}job-history-current{{ else if eq .type "gap" }}job-history-gap{{ else }}job-history-work{{ end }}">
+          <td>
+            <div>{{ .timeline }}</div>
+            {{- with .duration }}<div class="job-history-duration">{{ . }}</div>{{ end }}
+            {{- with .location }}<div class="job-history-location">{{ . }}</div>{{ end }}
+          </td>
+          <td>
+            {{- if eq .type "work" }}
+              {{- partial "work-entry.html" . }}
+            {{- else }}
+              {{- partial "work-gap.html" . }}
+            {{- end }}
+          </td>
+        </tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="post-footer">
+    {{- if (and site.Params.ShowShareButtons (ne .Params.disableShare true)) }}
+    {{- partial "share_icons.html" . -}}
+    {{- end }}
+  </footer>
+</article>
+
+{{- end }}{{/* end main */}}

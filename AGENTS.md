@@ -20,3 +20,14 @@ Use these instructions when adding or updating bookmarks in the knowledgebase.
 - Use the matching collection name in the shortcode (for example, `collection=software` for `data/software.yaml`). Keep page front matter and structure consistent with neighboring knowledgebase pages.
 - The shared list shortcode displays `github` as an extra `[github]` link when that field is present. Do not edit the shortcode just to add a bookmark.
 
+## Commit messages
+
+- Follow the concise category-prefixed style used in the commit history: use `content:` for site content or documentation, `feat:` for features, and `chore:` for maintenance. Choose the prefix that best matches the change.
+- Keep the subject to one concise line, with no descriptive body or extra text. For example: `content: add styled job history timeline`.
+- For AI-generated commits, add a blank line followed only by these trailers, each on its own line. Use the model name shown in Junie; in this session it was `Lite`.
+
+  ```text
+  Co-authored-by: Junie <junie@jetbrains.com>
+  AI-Model: Lite
+  ```
+

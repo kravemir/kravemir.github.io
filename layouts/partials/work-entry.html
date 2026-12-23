@@ -1,0 +1,6 @@
+<div class="job-entry">
+  <h2>{{ .company }}</h2>
+  {{ with .role }}<p><strong>{{ . }}</strong></p>{{ end }}
+  {{ with .description }}<p>{{ . }}</p>{{ end }}
+  {{ with .technologies }}<p><strong>Technologies:</strong> {{ delimit . ", " }}</p>{{ end }}
+</div>
