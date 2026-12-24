@@ -3,4 +3,16 @@
   {{ with .role }}<p><strong>{{ . }}</strong></p>{{ end }}
   {{ with .description }}<p>{{ . }}</p>{{ end }}
   {{ with .technologies }}<p><strong>Technologies:</strong> {{ delimit . ", " }}</p>{{ end }}
+  {{ with .projects }}
+  <div class="job-projects">
+    {{ range . }}
+      <div class="job-project">
+        <h3>{{ .name }}</h3>
+        {{ with .role }}<p><strong>{{ . }}</strong></p>{{ end }}
+        {{ with .description }}<p>{{ . }}</p>{{ end }}
+        {{ with .technologies }}<p><strong>Technologies:</strong> {{ delimit . ", " }}</p>{{ end }}
+      </div>
+    {{ end }}
+  </div>
+  {{ end }}
 </div>

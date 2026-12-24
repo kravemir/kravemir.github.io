@@ -25,8 +25,10 @@ history:
     duration: 6 months
     company: Adus Technologies s.r.o.
     location: Poprad, Slovakia
-    role: Medior full-stack developer · Angular and Java/Quarkus
-    description: Worked on a single project; details to be added later.
+    projects:
+      - name: Client's internal project
+        role: Angular and Java/Quarkus · Medior FullStack developer
+        description: Details to be added later.
   - type: gap
     timeline: 11/2024 – 06/2025
     duration: 8 months
@@ -36,8 +38,54 @@ history:
     timeline: 04/2020 – 10/2024
     duration: 4 years, 7 months
     company: Vacuumlabs
-    role: Full-stack developer
-    description: Worked on multiple projects; details to be added later.
+    location: Remote
+    projects:
+      - name: kiwi.com
+        role: Python · Backend developer
+        description: >-
+          Maintained, fixed, and extended a subsystem providing a portal for
+          viewing bookings and enabling agents to support customers. Migrated
+          microservices owned by my team to new infrastructure configured by
+          the infrastructure team and to a different cluster.
+        technologies:
+          - Elasticsearch
+          - PostgreSQL
+          - OpenAI
+          - Python
+          - Django
+          - Asynchronous framework
+          - GCP
+      - name: MS1.com
+        role: React TypeScript, and Go · FullStack developer
+        description: >-
+          Developed a greenfield analytical portal for an education platform,
+          helping stakeholders track employee growth. The product had a
+          long-term vision of supporting employee happiness through growth and
+          education, tailored to the Japanese work market. Contributed to
+          prototyping, brainstorming, clarifying requirements, and supporting
+          product owners in product creation.
+        technologies:
+          - Go
+          - TypeScript
+          - React
+          - Microservices
+          - PostgreSQL
+          - AWS
+      - name: Trade Ledger
+        role: React TypeScript, and Java, Kotlin and Spring · FullStack developer
+        description: >-
+          Developed features for the customer and back-office portals of a SaaS
+          platform, and troubleshot and fixed issues. Developed a configuration
+          studio to accelerate client onboarding and simplify configuration.
+        technologies:
+          - React
+          - TypeScript
+          - GraphQL (Apollo)
+          - Java
+          - Kotlin
+          - Spring Boot
+          - Docker
+          - Kubernetes
   - type: gap
     timeline: 10/2019 – 03/2020
     duration: 6 months
@@ -48,36 +96,44 @@ history:
     duration: 1 year, 7 months
     company: Senacor Technologies AG Slovensko
     location: Košice, Slovakia
-    description: Developed a banking information system for bank advisors. The system consisted of a monolithic back end and front end, plus two microservices.
-    technologies:
-      - Java EE
-      - JSF
-      - Spring Boot
-      - Hibernate
-      - Oracle DB
-      - CSS
-      - Gradle
+    projects:
+      - name: BAWAG
+        role: Java · FullStack developer
+        description: Developed a banking information system for bank advisors. The system consisted of a monolithic back end and front end, plus two microservices.
+        technologies:
+          - Java EE
+          - JSF
+          - Spring Boot
+          - Hibernate
+          - Oracle DB
+          - CSS
+          - Gradle
   - type: work
     timeline: 08/2015 – 01/2018
     duration: 2 years, 6 months
     company: Unicorn Systems
     location: Prague, Czech Republic
-    role: Java programmer · Part-time
-    description: Developed JIRA plugins to meet specific client requirements, and configured and maintained JIRA deployments using standard and third-party plugins.
-    technologies:
-      - Java
-      - Atlassian SDK
-      - Spring
-      - PostgreSQL
-      - HTML
-      - CSS
-      - JavaScript
-      - JIRA
-      - Linux
+    projects:
+      - name: JIRA solutions
+        role: Java · Part-time developer of 2nd level support
+        description: Developed JIRA plugins to meet specific client requirements, and configured and maintained JIRA deployments using standard and third-party plugins.
+        technologies:
+          - Java
+          - Atlassian SDK
+          - Spring
+          - PostgreSQL
+          - HTML
+          - CSS
+          - JavaScript
+          - JIRA
+          - Linux
   - type: work
     timeline: 07/2013 – 09/2013
     duration: 3 months
     company: 7soft s.r.o.
-    role: Android programmer · Part-time
-    description: Developed a multimedia application for Android 4 that played encrypted video streams.
+    location: Remote
+    projects:
+      - name: ANTIK - TV Player Android app
+        role: Android · Part-time programmer
+        description: Developed a multimedia application for Android 4 that played encrypted video streams, and displayed TV schedule - custom synchronized scrolling component. I worked on the first iteration of the app.
 ---
