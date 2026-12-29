@@ -222,6 +222,11 @@
   description: a tool used to create reproducible developer environments
   use-cases:
     - "Containerized Development Environment"
+- url: https://www.jetbrains.com/junie/
+  name: JetBrains Junie
+  description: AI coding agent integrated with JetBrains IDEs that can inspect a project, plan changes, edit code, and run tests.
+  use-cases:
+    - "AI Coding Agent"
 - url: https://eclipse.dev/che/
   name: Eclipse Che
   description: run your favorite IDE on Kubernetes. Create a workspace from a Git repository or sample.

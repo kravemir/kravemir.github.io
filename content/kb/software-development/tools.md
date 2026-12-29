@@ -4,6 +4,10 @@ title: Software Development Tools
 
 <!--more-->
 
+## AI Coding Agents
+
+{{< thing-list collection=software useCase="AI Coding Agent" >}}
+
 ## Containerized Development Environment
 
 {{< thing-list collection=software useCase="Containerized Development Environment" >}}
