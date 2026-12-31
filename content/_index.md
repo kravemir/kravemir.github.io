@@ -8,7 +8,7 @@ Open-source enthusiast, building [ArchiveKeep](https://github.com/archivekeep/ar
 
 I believe technology should serve people, not the other way around.
 
-More about me [here...](/about/) and in [job history](/about/job-history).
+More about me [here](/about/), in [projects](/about/projects) and [job history](/about/job-history).
 
 {{< social-icons "wiring" >}}
 

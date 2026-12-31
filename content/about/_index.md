@@ -8,6 +8,8 @@ Shortly:
 - open-source enthusiast and creator of [ArchiveKeep](https://github.com/archivekeep/archivekeep) application,
 - manual labourer.
 
+See my [projects](/about/projects) and [job history](/about/job-history).
+
 ## About
 
 Love open-source. Building [ArchiveKeep](https://github.com/archivekeep/archivekeep) — it helps you keep your data safe across multiple storages, without lock-in.
