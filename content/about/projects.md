@@ -19,4 +19,4 @@ The following hobby projects are discontinued:
 
 ## Other projects
 
-- [islamskakniznica.sk](https://islamskakniznica.sk/) — an open library of Islamic e-books, developed pro bono by me.
+- [Islamská Knižnica](/about/projects/islamska-kniznica/) — a Slovak-language digital library for Islamic books, workbooks, and brochures.

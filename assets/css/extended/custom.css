@@ -263,6 +263,10 @@ li {
     margin: 0.5rem 0;
 }
 
+.post-content li p {
+    margin: 0.25rem 0;
+}
+
 li li {
     margin: 0.375rem 0;
 }
