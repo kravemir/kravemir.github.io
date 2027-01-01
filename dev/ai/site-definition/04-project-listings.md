@@ -7,4 +7,4 @@
 - Use ArchiveKeep's official app logo from the `archivekeep/archivekeep` repository (`modules/app-desktop/src/main/composeResources/drawable/ic_app.svg`) and keep its SVG copy in this site's `static/images/project-logos/` directory.
 - Use 8px rounded corners and a softly blurred shadow offset slightly to the right as well as downward; whole-card links must retain this shadow instead of inheriting inline-link decoration.
 - Make each project card a single link to its internal project details page; place external website and source links on the details page rather than nesting links in the card.
-- Use 3px-wide, full-height colored stripes instead of logos for the GradleSassPlugin and go-paybysquare cards; use Gradle's blue-to-teal brand gradient for GradleSassPlugin.
+- Use 3px-wide, full-height colored stripes instead of logos for the GradleSassPlugin, go-paybysquare, and lablie cards; use Gradle's blue-to-teal brand gradient for GradleSassPlugin and lablie's logo blue (`#65BCFF`) for lablie.

@@ -141,12 +141,12 @@
     background-color: #6aa2d5;
 }
 
-.project-card--compact:first-child {
-    grid-column: 1 / span 2;
+.project-card-mark--lablie {
+    background-color: #65bcff;
 }
 
-.project-card--compact + .project-card--compact {
-    grid-column: 3 / span 2;
+.project-card--compact:first-child {
+    grid-column: 1 / span 2;
 }
 
 .project-card h3 {
@@ -194,8 +194,7 @@
 
     .project-card--featured,
     .project-card--compact,
-    .project-card--compact:first-child,
-    .project-card--compact + .project-card--compact {
+    .project-card--compact:first-child {
         grid-column: auto;
     }
 }

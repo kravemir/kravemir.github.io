@@ -19,6 +19,7 @@ Past projects:
 {{< project-card-grid >}}
 {{< project-card type="compact" href="/about/projects/gradle-sass-plugin/" title="GradleSassPlugin" mark="sass" description="A pure-Java Gradle plugin for Sass compilation." >}}
 {{< project-card type="compact" href="/about/projects/go-paybysquare/" title="go-paybysquare" mark="paybysquare" description="A Go library for generating Pay By Square QR codes." >}}
+{{< project-card type="compact" href="/about/projects/lablie/" title="lablie" mark="lablie" description="Discontinued Java implementation; reworked in Go as labelset." >}}
 {{< /project-card-grid >}}
 
 ## Other projects
