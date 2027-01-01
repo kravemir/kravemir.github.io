@@ -5,7 +5,7 @@ description: Use when preparing a commit message for changes in this repository,
 
 # Commit message instructions
 
-- Use one-line Conventional Commit `type: summary` subjects with no descriptive body or extra text. Use `content:` for site-facing content and documentation, `setup:` for repository/project setup or agent configuration and guidance, `feat:` for features, and `chore:` for other maintenance; choose the type that best matches the change. For example: `content: add styled job history timeline`.
+- Use one-line Conventional Commit `type: summary` subjects with no descriptive body or extra text. Use `content:` for site-facing content, project listings/details, and identity assets such as logos and favicons; use `setup:` for repository/project setup or agent configuration and guidance, `feat:` for new or changed user-facing functionality, and `chore:` for other maintenance. Choose the type that best describes the primary deliverable, not simply the implementation artifact. For example, adding a project listing and its favicon is `content: add kravemir.org project and favicon`, not `feat:`; adding a styled job history timeline is `content: add styled job history timeline`.
 - For AI-assisted commits, add a blank line followed only by the `Co-authored-by` and `AI-Model` trailers, each on its own line. Use a human-styled capitalization of the underlying model name, not a UI label; for example, use `GPT-6-Luna` rather than `Lite` in this environment.
 
   ```text

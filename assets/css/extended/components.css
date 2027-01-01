@@ -111,7 +111,7 @@
 }
 
 .project-card--featured {
-    grid-column: 1 / span 3;
+    grid-column: span 3;
 }
 
 .project-card--featured .project-card-logo {

@@ -12,6 +12,7 @@ Pet projects I'm currently working on:
 
 {{< project-card-grid >}}
 {{< project-card type="featured" href="/about/projects/archivekeep/" title="ArchiveKeep" logo="/images/project-logos/archivekeep.svg" logoAlt="ArchiveKeep logo" roles="Founder|Developer" description="Tool to keep data safe across multiple storages, without lock-in." links="archivekeep.org|GitHub" >}}
+{{< project-card type="featured" href="/about/projects/kravemir-org/" title="kravemir.org" logo="/images/project-logos/kravemir-org.svg" logoAlt="kravemir.org logo: a dark rotated K over a tilted blue-teal square" roles="Creator|Developer" description="Personal website with information about me and my projects, plus articles and photography." links="kravemir.org" >}}
 {{< /project-card-grid >}}
 
 Past projects:

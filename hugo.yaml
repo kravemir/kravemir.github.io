@@ -60,6 +60,11 @@ params:
   displayFullLangName: true
   ShowCodeCopyButtons: true
 
+  assets:
+    favicon: "images/project-logos/kravemir-org.svg"
+    safari_pinned_tab: "safari-pinned-tab.svg"
+    theme_color: "#20c8d6"
+
   author: Miroslav Kravec
 
   social:
