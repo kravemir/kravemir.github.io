@@ -9,4 +9,5 @@ Task-specific guidance is maintained in individual skills:
 
 - Treat [`dev/ai/site-definition.md`](dev/ai/site-definition.md) as the source of truth for durable author requirements and consequential decisions that affect this site's content, design, or maintenance.
 - Read its two-digit-prefixed topic files in numeric order; update the relevant entry in place, and do not create per-task records or duplicate its authoritative requirements elsewhere.
+- For every site-related task, check whether it establishes or changes a durable requirement or consequential decision; if so, update the relevant site-definition entry before finishing, even when the user has not separately requested a documentation update.
 

@@ -1,0 +1,10 @@
+# Project listings
+
+- Build project cards and their grids with the `project-card` and `project-card-grid` Hugo shortcodes; keep their component markup in `layouts/_shortcodes/`.
+- Give project-listing section headings generous space above them and use a restrained 1.5rem size; use `Other projects` as a section heading; use a 1rem grid gap and generous vertical separation around card groups; use 1.25rem titles in featured cards.
+- Use compact responsive cards aligned to the content's left edge: featured projects are roughly half the content width, and smaller cards roughly one-third of the content width.
+- Featured cards should include a logo, bullet-separated inline role tags, a brief description, and the domain at the bottom in that order; use smaller inline bullet glyphs between role and domain/source labels, keep role tags 0.25rem below the title and closer than later text blocks, align logos with the card titles, inset card text 0.5rem from the top, reset inherited image margins, use 1rem card padding, and match the logo-to-text gap and gaps between text blocks to it, while avoiding oversized margins and horizontal overflow.
+- Use ArchiveKeep's official app logo from the `archivekeep/archivekeep` repository (`modules/app-desktop/src/main/composeResources/drawable/ic_app.svg`) and keep its SVG copy in this site's `static/images/project-logos/` directory.
+- Use 8px rounded corners and a softly blurred shadow offset slightly to the right as well as downward; whole-card links must retain this shadow instead of inheriting inline-link decoration.
+- Make each project card a single link to its internal project details page; place external website and source links on the details page rather than nesting links in the card.
+- Use 3px-wide, full-height colored stripes instead of logos for the GradleSassPlugin and go-paybysquare cards; use Gradle's blue-to-teal brand gradient for GradleSassPlugin.

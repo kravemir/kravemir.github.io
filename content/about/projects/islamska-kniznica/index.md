@@ -51,3 +51,5 @@ Project site: [islamskakniznica.sk](https://islamskakniznica.sk/)
 - **Download transparency — Clear publication metadata**
 
   Check details before downloading, including PDF page count and file size, as well as available language, edition, publisher, ISBN, translator, and intended audience.
+
+[← All projects](/about/projects/)

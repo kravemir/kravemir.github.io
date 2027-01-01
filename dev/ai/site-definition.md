@@ -9,3 +9,4 @@ Read the entries in numeric order. Each file covers one topic and should stay br
 - [01 — Author requirements](site-definition/01-author-requirements.md)
 - [02 — Consequential agent decisions](site-definition/02-consequential-agent-decisions.md)
 - [03 — Maintaining this definition](site-definition/03-maintaining-this-definition.md)
+- [04 — Project listings](site-definition/04-project-listings.md)

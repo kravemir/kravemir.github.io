@@ -1,0 +1,22 @@
+{{- $type := .Get "type" | default "featured" -}}
+<a class="project-card project-card-link project-card--{{ $type }}" href="{{ .Get "href" }}">
+  <div class="project-card-content">
+    {{- with .Get "logo" }}
+    <img class="project-card-logo" src="{{ . }}" alt="{{ $.Get "logoAlt" }}">
+    {{- else with $.Get "mark" }}
+    <span class="project-card-mark project-card-mark--{{ . }}" aria-hidden="true"></span>
+    {{- end }}
+    <div class="project-card-details">
+      <h3>{{ .Get "title" }}</h3>
+      {{- with .Get "roles" }}
+      <p class="project-card-tags">{{- range $index, $role := split . "|" }}{{ if $index }} <span class="project-card-separator" aria-hidden="true">•</span> {{ end }}{{ $role }}{{ end }}</p>
+      {{- end }}
+      {{- with .Get "description" }}
+      <p>{{ . }}</p>
+      {{- end }}
+      {{- with .Get "links" }}
+      <p class="project-card-links">{{- range $index, $link := split . "|" }}{{ if $index }} <span class="project-card-separator" aria-hidden="true">•</span> {{ end }}{{ $link }}{{ end }}</p>
+      {{- end }}
+    </div>
+  </div>
+</a>

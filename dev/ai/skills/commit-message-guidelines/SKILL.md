@@ -5,9 +5,8 @@ description: Use when preparing a commit message for changes in this repository,
 
 # Commit message instructions
 
-- Follow the concise category-prefixed style used in the commit history: use `content:` for site-facing content and documentation, `setup:` for repository/project setup or agent configuration and guidance, `feat:` for features, and `chore:` for other maintenance. Choose the prefix that best matches the change.
-- Keep the subject to one concise line, with no descriptive body or extra text. For example: `content: add styled job history timeline`.
-- For AI-generated commits, add a blank line followed only by the `Co-authored-by` and `AI-Model` trailers, each on its own line. Use a human-styled capitalization of the underlying model name, not a UI label; for example, use `GPT-6-Luna` rather than `Lite` in this environment.
+- Use one-line Conventional Commit `type: summary` subjects with no descriptive body or extra text. Use `content:` for site-facing content and documentation, `setup:` for repository/project setup or agent configuration and guidance, `feat:` for features, and `chore:` for other maintenance; choose the type that best matches the change. For example: `content: add styled job history timeline`.
+- For AI-assisted commits, add a blank line followed only by the `Co-authored-by` and `AI-Model` trailers, each on its own line. Use a human-styled capitalization of the underlying model name, not a UI label; for example, use `GPT-6-Luna` rather than `Lite` in this environment.
 
   ```text
   Co-authored-by: Junie <junie@jetbrains.com>
