@@ -1,0 +1,14 @@
+{{- $variants := partial "responsive-image-variants.html" . -}}
+<picture{{ with .pictureStyle }} style="{{ . | safeCSS }}"{{ end }}>
+    <source type="image/webp"
+            sizes="{{ .sizes }}"
+            srcset="{{ range $index, $candidate := $variants.webpCandidates }}{{ if $index }}, {{ end }}{{ $candidate.RelPermalink }} {{ $candidate.Width }}w{{ end }}" />
+    <img{{ with .imgClass }} class="{{ . }}"{{ end }}{{ with .imgStyle }} style="{{ . | safeCSS }}"{{ end }}
+         srcset="{{ range $index, $candidate := $variants.jpegCandidates }}{{ if $index }}, {{ end }}{{ $candidate.RelPermalink }} {{ $candidate.Width }}w{{ end }}"
+         sizes="{{ .sizes }}"
+         alt="{{ .alt }}"
+         title="{{ .title | default .alt }}"
+         src="{{ $variants.jpeg.RelPermalink }}"
+         width="{{ $variants.jpeg.Width }}"
+         height="{{ $variants.jpeg.Height }}"{{ with .loading }} loading="{{ . }}"{{ end }} />
+</picture>

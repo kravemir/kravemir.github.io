@@ -7,5 +7,12 @@
     pswpModule: () => import("{{ "vendor/photoswipe/photoswipe.esm.min.js" | relURL }}"),
   });
 
+  lightbox.addFilter("domItemData", (itemData, element, linkEl) => {
+    if (linkEl.dataset.pswpSrc) {
+      itemData.src = linkEl.dataset.pswpSrc;
+    }
+    return itemData;
+  });
+
   lightbox.init();
 </script>

@@ -18,7 +18,24 @@
     {{- end -}}
 {{- end -}}
 
-{{- if and $image $width $height -}}
+{{- $processingImage := $image -}}
+{{- if and $image (not (reflect.IsImageResourceProcessable $image)) (eq (path.Ext (lower $image.Name)) ".svg") -}}
+    {{- $vectorSourceName := printf "%s-fullscreen.webp" (strings.TrimSuffix ".svg" (lower $image.Name)) -}}
+    {{- with .Page.Resources.GetMatch (printf "*%s" $vectorSourceName) -}}
+        {{- $processingImage = . -}}
+    {{- end -}}
+{{- end -}}
+
+{{- if and $image $width $height (reflect.IsImageResourceProcessable $processingImage) -}}
+    {{- $fullscreen := partial "fullscreen-image-variants.html" $processingImage -}}
+    {{- $sizes := "(max-width: 848px) calc(100vw - 48px), 800px" -}}
+<a href="{{ $image.RelPermalink }}" target="_blank" data-pswp-src="{{ $fullscreen.image.RelPermalink }}" data-pswp-width="{{ $fullscreen.width }}" data-pswp-height="{{ $fullscreen.height }}">
+    <picture>
+        <source type="image/webp" sizes="{{ $sizes }}" srcset="{{ range $index, $candidate := $fullscreen.webpCandidates }}{{ if $index }}, {{ end }}{{ $candidate.image.RelPermalink }} {{ $candidate.width }}w{{ end }}" />
+        <img src="{{ $fullscreen.jpeg.RelPermalink }}" alt="{{ .PlainText }}" width="{{ $fullscreen.jpegWidth }}" height="{{ $fullscreen.jpegHeight }}" loading="lazy"{{ with .Title }} title="{{ . }}"{{ end }}>
+    </picture>
+</a>
+{{- else if and $image $width $height -}}
 <a href="{{ $image.RelPermalink }}" target="_blank" data-pswp-width="{{ $width }}" data-pswp-height="{{ $height }}"><img src="{{ $image.RelPermalink }}" alt="{{ .PlainText }}" width="{{ $width }}" height="{{ $height }}" loading="lazy"{{ with .Title }} title="{{ . }}"{{ end }}></a>
 {{- else -}}
 <img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy"{{ with .Title }} title="{{ . }}"{{ end }}>

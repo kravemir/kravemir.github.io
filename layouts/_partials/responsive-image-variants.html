@@ -1,0 +1,56 @@
+{{- $image := .image.Filter images.AutoOrient -}}
+{{- $targetWidths := .targetWidths -}}
+{{- if not $targetWidths -}}
+    {{- $targetWidths = slice .targetWidth -}}
+{{- end -}}
+
+{{- $jpegWidths := slice -}}
+{{- $jpegCandidates := slice -}}
+{{- range $targetWidth := $targetWidths -}}
+    {{- $width := int $targetWidth -}}
+    {{- if gt $width $image.Width -}}
+        {{- $width = $image.Width -}}
+    {{- end -}}
+    {{- if not (in $jpegWidths $width) -}}
+        {{- $jpegCandidates = append ($image.Resize (printf "%dx jpeg q80" $width)) $jpegCandidates -}}
+        {{- $jpegWidths = append $width $jpegWidths -}}
+    {{- end -}}
+{{- end -}}
+
+{{- $webpWidths := slice -}}
+{{- $webpQualities := dict -}}
+{{- $scales := slice
+    (dict "numerator" 1 "denominator" 1 "quality" 80)
+    (dict "numerator" 3 "denominator" 2 "quality" 75)
+    (dict "numerator" 2 "denominator" 1 "quality" 70)
+    (dict "numerator" 3 "denominator" 1 "quality" 60)
+-}}
+{{- range $targetWidth := $targetWidths -}}
+    {{- range $scale := $scales -}}
+        {{- $requestedWidth := div (add (mul (int $targetWidth) $scale.numerator) (sub $scale.denominator 1)) $scale.denominator -}}
+        {{- $width := $requestedWidth -}}
+        {{- if gt $width $image.Width -}}
+            {{- $width = $image.Width -}}
+        {{- end -}}
+        {{- $key := printf "%d" $width -}}
+        {{- if not (in $webpWidths $width) -}}
+            {{- $webpWidths = append $width $webpWidths -}}
+        {{- end -}}
+        {{- if or (not (isset $webpQualities $key)) (gt $scale.quality (index $webpQualities $key)) -}}
+            {{- $webpQualities = merge $webpQualities (dict $key $scale.quality) -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+
+{{- $webpWidths = sort $webpWidths -}}
+{{- $webpCandidates := slice -}}
+{{- range $width := $webpWidths -}}
+    {{- $quality := index $webpQualities (printf "%d" $width) -}}
+    {{- $webpCandidates = append ($image.Resize (printf "%dx webp q%d" $width $quality)) $webpCandidates -}}
+{{- end -}}
+
+{{- return (dict
+    "jpeg" (index $jpegCandidates (sub (len $jpegCandidates) 1))
+    "jpegCandidates" $jpegCandidates
+    "webpCandidates" $webpCandidates
+) -}}

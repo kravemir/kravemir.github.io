@@ -6,31 +6,12 @@
 {{ $img := .context.Page.Resources.GetMatch (printf "*%s" $imgObject.image) }}
 
 {{ if $img }}
-    {{ $imgJpg := $img.Resize (printf "%dx%d jpeg" $img.Width $img.Height) }}
-
-    {{ $sizes := "(min-width: 640px) 200px, calc(50vw - 1rem)"}}
+    {{ $fullscreen := partial "fullscreen-image-variants.html" $img }}
 
     <figure class="page-image">
-        <a href="{{ $img.RelPermalink }}" target="_blank" data-pswp-width="{{ $img.Width }}" data-pswp-height="{{ $img.Height }}">
+        <a href="{{ $img.RelPermalink }}" target="_blank" data-pswp-src="{{ $fullscreen.image.RelPermalink }}" data-pswp-width="{{ $fullscreen.width }}" data-pswp-height="{{ $fullscreen.height }}">
             <div class="inner-container">
-                <picture style="display: inherit">
-                    <source type="image/webp"
-                            sizes="{{ $sizes }}"
-                            srcset="{{ with $img.Filter (slice images.AutoOrient (images.Process "resize 150x webp mitchellNetravali q65")) }}{{.RelPermalink}} {{.Width}}w{{end}},
-                    {{ with $img.Filter (slice images.AutoOrient (images.Process "resize 200x webp mitchellNetravali q65")) }}{{.RelPermalink}} {{.Width}}w{{end}},
-                    {{ with $img.Filter (slice images.AutoOrient (images.Process "resize 300x webp mitchellNetravali q65")) }}{{.RelPermalink}} {{.Width}}w{{end}},
-                    {{ with $img.Filter (slice images.AutoOrient (images.Process "resize 400x webp mitchellNetravali q65")) }}{{.RelPermalink}} {{.Width}}w{{end}}"
-                    />
-                    <img style="height: auto; width: auto"
-                         srcset="{{ with $img.Filter (slice images.AutoOrient (images.Process "resize 200x mitchellNetravali q65")) }}{{.RelPermalink}} {{.Width}}w{{end}},
-                    {{ with $img}}{{ .RelPermalink }} {{.Width}}w{{end}}"
-                    sizes="{{ $sizes }}"
-                    alt="{{ $alt }}"
-                    title="{{ $alt }}"
-                    src="{{ $imgJpg.RelPermalink }}"
-                    width="{{ $img.Width }}"
-                    height="{{ $img.Height }}"/>
-                </picture>
+                {{ partial "responsive-image-picture.html" (dict "image" $img "targetWidth" 224 "sizes" "(min-width: 848px) 224px, (min-width: 640px) calc((100vw - 176px) / 3), calc((100vw - 96px) / 2)" "alt" $alt "title" $alt "pictureStyle" "display: inherit" "imgStyle" "height: auto; width: auto") }}
                 <div class="caption">{{ default $imgObject.alt $imgObject.caption }}</div>
             </div>
         </a>

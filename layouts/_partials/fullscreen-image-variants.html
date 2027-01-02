@@ -1,0 +1,86 @@
+{{- $original := . -}}
+{{- $image := $original.Filter images.AutoOrient -}}
+{{- $subType := lower $original.MediaType.SubType -}}
+{{- $isJPEG := in (slice "jpeg" "jpg") $subType -}}
+{{- $source := $original -}}
+{{- $candidateSource := $image -}}
+{{- $jpeg := $original -}}
+
+{{- if not $isJPEG -}}
+    {{- if and (eq $subType "webp") (le $original.Width 3840) (le $original.Height 2400) -}}
+        {{- $source = $original -}}
+        {{- $candidateSource = $original -}}
+    {{- else -}}
+        {{- $sourceWidth := $image.Width -}}
+        {{- $sourceHeight := $image.Height -}}
+        {{- if gt $sourceWidth 3840 -}}
+            {{- $sourceWidth = 3840 -}}
+        {{- end -}}
+        {{- if gt $sourceHeight 2400 -}}
+            {{- $sourceHeight = 2400 -}}
+        {{- end -}}
+        {{- $source = $image.Fit (printf "%dx%d webp q85" $sourceWidth $sourceHeight) -}}
+        {{- $candidateSource = $source -}}
+    {{- end -}}
+    {{- $fallbackWidth := $image.Width -}}
+    {{- $fallbackHeight := $image.Height -}}
+    {{- if gt $fallbackWidth 1920 -}}
+        {{- $fallbackWidth = 1920 -}}
+    {{- end -}}
+    {{- if gt $fallbackHeight 1200 -}}
+        {{- $fallbackHeight = 1200 -}}
+    {{- end -}}
+    {{- $jpeg = $image.Fit (printf "%dx%d jpeg q79" $fallbackWidth $fallbackHeight) -}}
+{{- end -}}
+
+{{- $targets := slice
+    (dict "width" 720 "height" 1600 "quality" 80)
+    (dict "width" 1920 "height" 1200 "quality" 78)
+    (dict "width" 1080 "height" 2400 "quality" 78)
+    (dict "width" 2560 "height" 1600 "quality" 75)
+    (dict "width" 1440 "height" 3200 "quality" 75)
+    (dict "width" 3840 "height" 2400 "quality" 72)
+-}}
+{{- $sourceDimensions := printf "%dx%d" $candidateSource.Width $candidateSource.Height -}}
+{{- $seenDimensions := slice $sourceDimensions -}}
+{{- $webpCandidates := slice -}}
+{{- range $target := $targets -}}
+    {{- $targetWidth := $target.width -}}
+    {{- $targetHeight := $target.height -}}
+    {{- if gt $targetWidth $candidateSource.Width -}}
+        {{- $targetWidth = $candidateSource.Width -}}
+    {{- end -}}
+    {{- if gt $targetHeight $candidateSource.Height -}}
+        {{- $targetHeight = $candidateSource.Height -}}
+    {{- end -}}
+    {{- $candidate := $candidateSource.Fit (printf "%dx%d webp q%d" $targetWidth $targetHeight $target.quality) -}}
+    {{- $dimensions := printf "%dx%d" $candidate.Width $candidate.Height -}}
+    {{- if and (le $candidate.Width $candidateSource.Width) (le $candidate.Height $candidateSource.Height) (ne $dimensions $sourceDimensions) (not (in $seenDimensions $dimensions)) -}}
+        {{- $webpCandidates = append (dict "image" $candidate "width" $candidate.Width "height" $candidate.Height) $webpCandidates -}}
+        {{- $seenDimensions = append $dimensions $seenDimensions -}}
+    {{- end -}}
+{{- end -}}
+
+{{- if not $isJPEG -}}
+    {{- $webpCandidates = append (dict "image" $source "width" $candidateSource.Width "height" $candidateSource.Height) $webpCandidates -}}
+{{- end -}}
+{{- $webpCandidates = sort $webpCandidates "width" -}}
+
+{{- $largest := $source -}}
+{{- $largestWidth := $candidateSource.Width -}}
+{{- $largestHeight := $candidateSource.Height -}}
+{{- if and $isJPEG (or (gt $candidateSource.Width 3840) (gt $candidateSource.Height 2400)) (gt (len $webpCandidates) 0) -}}
+    {{- $largestCandidate := index $webpCandidates (sub (len $webpCandidates) 1) -}}
+    {{- $largest = $largestCandidate.image -}}
+    {{- $largestWidth = $largestCandidate.width -}}
+    {{- $largestHeight = $largestCandidate.height -}}
+{{- end -}}
+
+{{- $jpegWidth := $jpeg.Width -}}
+{{- $jpegHeight := $jpeg.Height -}}
+{{- if $isJPEG -}}
+    {{- $jpegWidth = $candidateSource.Width -}}
+    {{- $jpegHeight = $candidateSource.Height -}}
+{{- end -}}
+
+{{- return (dict "image" $largest "width" $largestWidth "height" $largestHeight "jpeg" $jpeg "jpegWidth" $jpegWidth "jpegHeight" $jpegHeight "webpCandidates" $webpCandidates) -}}

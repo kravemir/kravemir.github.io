@@ -17,6 +17,9 @@ hugo_stats.json
 # Generated mermaid
 mermaid-out-*.svg
 
+# Generated full-screen SVG variants
+/content/**/*-fullscreen.webp
+
 # Temporary lock file while building
 /.hugo_build.lock
 

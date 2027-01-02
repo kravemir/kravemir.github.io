@@ -3,32 +3,12 @@
 
 {{ $alt := $imgObject.alt }}
 {{ $img := .Page.Resources.GetMatch (printf "*%s" $imgObject.image) }}
-
-{{ $imgJpg := $img.Resize (printf "%dx%d jpeg" $img.Width $img.Height) }}
-
-{{ $sizes := "(max-width: 600px) 360px, 600px"}}
+{{ $fullscreen := partial "fullscreen-image-variants.html" $img }}
 
 <figure class="page-image">
-    <a href="{{ $img.RelPermalink }}" target="_blank" data-pswp-width="{{ $img.Width }}" data-pswp-height="{{ $img.Height }}">
+    <a href="{{ $img.RelPermalink }}" target="_blank" data-pswp-src="{{ $fullscreen.image.RelPermalink }}" data-pswp-width="{{ $fullscreen.width }}" data-pswp-height="{{ $fullscreen.height }}">
         <div class="inner-container">
-            <picture style="display: inherit">
-                <source type="image/webp"
-                        sizes="{{ $sizes }}"
-                        srcset="{{ with $img.Resize "360x webp CatmullRom" }}{{.RelPermalink}} {{.Width}}w{{end}},
-                                {{ with $img.Resize "540x webp CatmullRom" }}{{.RelPermalink}} {{.Width}}w{{end}},
-                                {{ with $img.Resize "810x webp CatmullRom" }}{{.RelPermalink}} {{.Width}}w{{end}},
-                                {{ with $img.Resize "1080x webp CatmullRom" }}{{.RelPermalink}} {{.Width}}w{{end}}"
-                />
-                <img style="height: auto; width: auto"
-                     srcset="{{ with $img.Resize "540x CatmullRom" }}{{.RelPermalink}} {{.Width}}w{{end}},
-                {{ with $img}}{{ .RelPermalink }} {{.Width}}w{{end}}"
-                sizes="{{ $sizes }}"
-                alt="{{ $alt }}"
-                title="{{ $alt }}"
-                src="{{ $imgJpg.RelPermalink }}"
-                width="{{ $img.Width }}"
-                height="{{ $img.Height }}"/>
-            </picture>
+            {{ partial "responsive-image-picture.html" (dict "image" $img "targetWidth" 540 "sizes" "(max-width: 652px) calc(100vw - 112px), 540px" "alt" $alt "title" $alt "pictureStyle" "display: inherit" "imgStyle" "height: auto; width: auto") }}
             <div class="caption">{{ default $imgObject.alt $imgObject.caption }}</div>
         </div>
     </a>
