@@ -40,27 +40,4 @@
 <div class="post-content home-content">{{ .Content }}</div>
 {{- end }}
 
-{{ $allPages := .Site.RegularPages.ByDate.Reverse }}
-{{ $allPages = where $allPages "Params.Date" "ne" nil }}
-
-{{ $photos := where $allPages "Section" "eq" "photos" }}
-
-{{- if $photos }}
-<h2>Photographs</h2>
-<div class="photo-grid">
-  {{- range $photos }}
-  {{- $photoCount := len (findRE `class="page-image"` .Content) }}
-  <div class="photo-card">
-    <a href="{{ .Permalink }}">
-      {{ partial "list-item-cover-image-thumbnail-photo.html" . }}
-      <div class="photo-card-info">
-        <span class="photo-card-title">{{ .Title }}</span>
-        <span class="photo-card-count">{{ $photoCount }} photograph{{ if ne $photoCount 1 }}s{{ end }}</span>
-      </div>
-    </a>
-  </div>
-  {{- end }}
-</div>
-{{- end }}
-
 {{- end }}
