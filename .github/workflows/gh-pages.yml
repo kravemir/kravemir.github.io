@@ -22,7 +22,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      HUGO_VERSION: 0.147.3
+      HUGO_VERSION: 0.170.0
     steps:
       - name: Install Hugo CLI
         run: |
@@ -62,6 +62,8 @@ jobs:
           ./bin/generate-img-sidecars.sh
       - name: Generate favicons
         run: make generate-favicons
+      - name: Generate full-screen images
+        run: make generate-fullscreen-images
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6
