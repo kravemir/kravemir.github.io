@@ -62,8 +62,6 @@ jobs:
           ./bin/generate-img-sidecars.sh
       - name: Generate favicons
         run: make generate-favicons
-      - name: Generate full-screen images
-        run: make generate-fullscreen-images
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6

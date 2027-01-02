@@ -6,7 +6,45 @@
 {{- $width := 0 -}}
 {{- $height := 0 -}}
 
-{{- if and $image (reflect.IsImageResourceWithMeta $image) -}}
+{{- if and $image (eq (path.Ext (lower $image.Name)) ".svg") -}}
+    {{- $svgTags := findRE `(?s)<svg\b[^>]*>` $image.Content 1 -}}
+    {{- if $svgTags -}}
+        {{- $svgTag := index $svgTags 0 -}}
+        {{- $widthMatch := findRE `\swidth\s*=\s*["'][0-9.]+(px)?["']` $svgTag 1 -}}
+        {{- $heightMatch := findRE `\sheight\s*=\s*["'][0-9.]+(px)?["']` $svgTag 1 -}}
+        {{- if $widthMatch -}}
+            {{- $width = replaceRE `^\s*width\s*=\s*["']([0-9.]+)(px)?["']$` "$1" (index $widthMatch 0) -}}
+        {{- end -}}
+        {{- if $heightMatch -}}
+            {{- $height = replaceRE `^\s*height\s*=\s*["']([0-9.]+)(px)?["']$` "$1" (index $heightMatch 0) -}}
+        {{- end -}}
+        {{- if or (not $widthMatch) (not $heightMatch) -}}
+            {{- $viewBoxMatch := findRE `(?i)\sviewbox\s*=\s*["'][^"']+["']` $svgTag 1 -}}
+            {{- if $viewBoxMatch -}}
+                {{- $viewBox := replaceRE `(?i)^\s*viewbox\s*=\s*["']([^"']+)["']$` "$1" (index $viewBoxMatch 0) -}}
+                {{- $viewBoxValues := findRE `[-+]?[0-9]*\.?[0-9]+([eE][-+]?[0-9]+)?` $viewBox 4 -}}
+                {{- if ge (len $viewBoxValues) 4 -}}
+                    {{- $viewBoxWidth := float (index $viewBoxValues 2) -}}
+                    {{- $viewBoxHeight := float (index $viewBoxValues 3) -}}
+                    {{- if and (gt $viewBoxWidth 0) (gt $viewBoxHeight 0) -}}
+                        {{- if and $widthMatch (not $heightMatch) -}}
+                            {{- $height = div (mul (float $width) $viewBoxHeight) $viewBoxWidth -}}
+                        {{- else if and (not $widthMatch) $heightMatch -}}
+                            {{- $width = div (mul (float $height) $viewBoxWidth) $viewBoxHeight -}}
+                        {{- else -}}
+                            {{- if not $widthMatch -}}
+                                {{- $width = $viewBoxWidth -}}
+                            {{- end -}}
+                            {{- if not $heightMatch -}}
+                                {{- $height = $viewBoxHeight -}}
+                            {{- end -}}
+                        {{- end -}}
+                    {{- end -}}
+                {{- end -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+{{- else if and $image (reflect.IsImageResourceWithMeta $image) -}}
     {{- $width = $image.Width -}}
     {{- $height = $image.Height -}}
 {{- else if and $image (reflect.IsImageResource $image) -}}
@@ -18,16 +56,8 @@
     {{- end -}}
 {{- end -}}
 
-{{- $processingImage := $image -}}
-{{- if and $image (not (reflect.IsImageResourceProcessable $image)) (eq (path.Ext (lower $image.Name)) ".svg") -}}
-    {{- $vectorSourceName := printf "%s-fullscreen.webp" (strings.TrimSuffix ".svg" (lower $image.Name)) -}}
-    {{- with .Page.Resources.GetMatch (printf "*%s" $vectorSourceName) -}}
-        {{- $processingImage = . -}}
-    {{- end -}}
-{{- end -}}
-
-{{- if and $image $width $height (reflect.IsImageResourceProcessable $processingImage) -}}
-    {{- $fullscreen := partial "fullscreen-image-variants.html" $processingImage -}}
+{{- if and $image $width $height (reflect.IsImageResourceProcessable $image) -}}
+    {{- $fullscreen := partial "fullscreen-image-variants.html" $image -}}
     {{- $sizes := "(max-width: 848px) calc(100vw - 48px), 800px" -}}
 <a href="{{ $image.RelPermalink }}" target="_blank" data-pswp-src="{{ $fullscreen.image.RelPermalink }}" data-pswp-width="{{ $fullscreen.width }}" data-pswp-height="{{ $fullscreen.height }}">
     <picture>

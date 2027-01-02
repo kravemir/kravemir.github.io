@@ -32,7 +32,7 @@ endif
 
 HUGO_URL := https://github.com/gohugoio/hugo/releases/download/v$(HUGO_VERSION)/hugo_extended_$(HUGO_VERSION)_$(HUGO_OS)-$(HUGO_ARCH).tar.gz
 
-.PHONY: build preview serve generate-favicons generate-fullscreen-images clean uninstall-hugo hugo
+.PHONY: build preview serve generate-favicons clean uninstall-hugo hugo
 
 $(HUGO_BIN):
 	@mkdir -p $(HUGO_DIR)
@@ -46,13 +46,10 @@ hugo: $(HUGO_BIN)
 generate-favicons:
 	@bash bin/generate-favicons.sh
 
-generate-fullscreen-images:
-	@bash bin/generate-fullscreen-images.sh
-
-build: $(HUGO_BIN) generate-favicons generate-fullscreen-images
+build: $(HUGO_BIN) generate-favicons
 	@$(HUGO_BIN) --cleanDestinationDir --gc
 
-preview: $(HUGO_BIN) generate-favicons generate-fullscreen-images
+preview: $(HUGO_BIN) generate-favicons
 	@$(HUGO_BIN) server --bind 0.0.0.0 --poll 700ms --disableFastRender --cleanDestinationDir --gc
 
 serve: preview

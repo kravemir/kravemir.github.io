@@ -13,7 +13,7 @@ Raster images retain appropriate source detail, are generated for their expected
 - When extracting an existing RGB raster image for full-screen browsing, preserve its native format and native resolution. Do not convert or resize it as part of extraction.
 - Do not use an extracted non-RGB raster as a native source. Treat it as generated imagery and convert it to WebP.
 - If an extracted RGB raster is subsequently altered or re-encoded for another requirement, such as margin cropping, treat the result as generated imagery rather than a native extraction.
-- Generate full-screen imagery from vector content, such as PDF text and vector artwork, and any non-RGB or otherwise altered/re-encoded extracted raster as a WebP source at quality 85. Preserve its aspect ratio and fit it without cropping or upscaling within a 3840×2400-pixel landscape box. Keep portrait content portrait; do not rotate the target box to portrait orientation.
+- Generate raster full-screen imagery from vector content, such as PDF text and vector artwork intended for raster delivery, and any non-RGB or otherwise altered/re-encoded extracted raster as a WebP source at quality 85. Preserve its aspect ratio and fit it without cropping or upscaling within a 3840×2400-pixel landscape box. Keep portrait content portrait; do not rotate the target box to portrait orientation.
 
 ## Responsive layout-image variants
 
@@ -55,7 +55,7 @@ Raster images retain appropriate source detail, are generated for their expected
 
 ## Acceptance criteria
 
-- Unmodified RGB extracted full-screen raster sources retain their native format and resolution; non-RGB extracted, vector-derived, or subsequently altered/re-encoded full-screen sources are WebP quality 85 fitted within the landscape 3840×2400 box without rotating that box for portrait content.
+- Unmodified RGB extracted full-screen raster sources retain their native format and resolution; non-RGB extracted, rasterized vector-derived, or subsequently altered/re-encoded full-screen sources are WebP quality 85 fitted within the landscape 3840×2400 box without rotating that box for portrait content.
 - Ordinary responsive raster images use candidate dimensions derived from their layout and a `sizes` value that describes that layout.
 - Every full-screen source can provide all distinct candidates from these target boxes, unless its source dimensions make a candidate redundant or require upscaling. Preserve the source aspect ratio within each box and use these WebP qualities:
   - HD+ (vertical): 720×1600, quality 80
