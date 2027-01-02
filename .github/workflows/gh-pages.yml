@@ -34,7 +34,7 @@ jobs:
       - name: Install yq and exiftool
         run: |
           sudo apt-get update
-          sudo apt-get install -y yq libimage-exiftool-perl
+          sudo apt-get install -y imagemagick yq libimage-exiftool-perl
       - name: Checkout (full history)
         uses: actions/checkout@v7
         with:
@@ -60,6 +60,8 @@ jobs:
       - name: Generate JSON sidecars for photos
         run: |
           ./bin/generate-img-sidecars.sh
+      - name: Generate favicons
+        run: make generate-favicons
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6

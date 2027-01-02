@@ -63,7 +63,7 @@ params:
   assets:
     favicon: "images/project-logos/kravemir-org.svg"
     safari_pinned_tab: "safari-pinned-tab.svg"
-    theme_color: "#20c8d6"
+    theme_color: "#1686F8"
 
   author: Miroslav Kravec
 

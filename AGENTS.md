@@ -1,4 +1,6 @@
-# Project agent skills
+# Project agent instructions
+
+At the start of every task in this repository, read this file in full and follow its instructions. Do this even when a task seems trivial or earlier context mentions the guidance; do not rely on memory. Before acting on a task covered by a skill below, read that skill too.
 
 Task-specific guidance is maintained in individual skills:
 

@@ -7,6 +7,13 @@
 /assets/jsconfig.json
 hugo_stats.json
 
+# Generated favicons
+/static/apple-touch-icon.png
+/static/favicon.ico
+/static/favicon-16x16.png
+/static/favicon-32x32.png
+/static/safari-pinned-tab.svg
+
 # Generated mermaid
 mermaid-out-*.svg
 

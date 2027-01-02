@@ -1,3 +1,3 @@
 # Project theme, feel, and look
 
-- Use a bright blue-teal rounded-square mark tilted slightly left, with an oversized darker “K” tilted right and overflowing the square, as the kravemir.org favicon and project logo.
+- Use this blue palette for kravemir.org branding: Sky Mist `#EAF7FF`, Sky `#8ED8FF`, Ocean `#28B8F4`, Electric `#1686F8`, and Azure `#064A8E`. For the favicon, Apple touch icon, and project logo, use a `#EAF7FF` to `#8ED8FF` gradient for the rounded-square background tilted slightly left and Azure `#064A8E` for the oversized “K” tilted right and overflowing the square, with rounded joins. Use Azure `#064A8E` for the Safari pinned-tab mark and Electric `#1686F8` as the browser theme color. The logo background gradient stops contrast with the “K” at 5.64:1–8.09:1.
