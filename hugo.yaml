@@ -10,7 +10,6 @@ outputs:
   home:
     - HTML
     - RSS
-    - JSON
 
 enableRobotsTXT: true
 
@@ -24,10 +23,6 @@ menu:
       name: About
       url: /about/
       weight: 5
-    - identifier: search
-      name: Search
-      url: /search/
-      weight: 10
     - identifier: photography
       name: Photography
       url: /photos/
