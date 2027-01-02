@@ -9,8 +9,14 @@
 {{- end }}
 
 {{- $pages := .Pages }}
+{{- if eq .Section "posts" }}
+    {{- $pages = where .Site.RegularPages "Params.Date" "ne" nil }}
+    {{- $pages = where $pages "Section" "ne" "photos" }}
+    {{- $pages = $pages.ByDate.Reverse }}
+    <h2 class="posts-list-heading">All posts</h2>
+{{- end }}
 
-<ul class="generic-link-list product-review-list">
+<ul class="generic-link-list product-review-list{{ if eq .Section "posts" }} posts-list{{ end }}">
 {{- range $pages }}
     <li>
         {{ partial "list-item-cover-image-thumbnail.html" . }}

@@ -43,28 +43,7 @@
 {{ $allPages := .Site.RegularPages.ByDate.Reverse }}
 {{ $allPages = where $allPages "Params.Date" "ne" nil }}
 
-{{ $posts := where $allPages "Section" "ne" "photos" }}
 {{ $photos := where $allPages "Section" "eq" "photos" }}
-
-{{- if $posts }}
-<h2>Posts</h2>
-<ul class="generic-link-list product-review-list">
-  {{- range $posts }}
-  <li>
-    {{ partial "list-item-cover-image-thumbnail.html" . }}
-    <a href="{{ .Permalink }}">
-      {{ .Title }}
-      {{ with .Params.subtitle }}<span class="subtitle">{{.}}</span>{{ end }}
-    </a>
-    {{ $intro := .Summary }}
-    {{ if .Params.intro }}{{ $intro = .Params.intro }}{{ end }}
-    {{ if .Params.Description }}{{ $intro = .Params.Description }}{{ end }}
-    {{ with $intro }}<div class="intro">{{ . }}</div>{{ end }}
-    {{- partial "custom_meta.html" . -}}
-  </li>
-  {{- end }}
-</ul>
-{{- end }}
 
 {{- if $photos }}
 <h2>Photographs</h2>

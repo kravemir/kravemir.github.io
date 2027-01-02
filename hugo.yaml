@@ -36,14 +36,10 @@ menu:
       name: KB
       url: /kb/
       weight: 15
-    - identifier: how-to
-      name: How To
-      url: /how-to/
+    - identifier: posts
+      name: Posts
+      url: /posts/
       weight: 20
-    - identifier: product-reviews
-      name: Product Reviews
-      url: /product-reviews/
-      weight: 30
 
 markup:
   goldmark:

@@ -1,0 +1,12 @@
+{{- $section := .Get "section" -}}
+{{- $pages := where site.RegularPages "Section" "eq" $section -}}
+{{- $count := len $pages -}}
+<a class="posts-category-card" href="{{ .Get "href" }}">
+  <span class="posts-category-card-eyebrow">{{ .Get "eyebrow" }}</span>
+  <h2>{{ .Get "title" }}</h2>
+  <p>{{ .Get "description" }}</p>
+  <span class="posts-category-card-footer">
+    <span class="posts-category-card-count">{{ $count }} {{ if eq $count 1 }}{{ .Get "singular" }}{{ else }}{{ .Get "plural" }}{{ end }}</span>
+    <span class="posts-category-card-action">{{ .Get "action" }} <span aria-hidden="true">→</span></span>
+  </span>
+</a>
