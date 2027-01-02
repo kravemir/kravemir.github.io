@@ -1,0 +1,25 @@
+{{- $destination := urls.Parse .Destination -}}
+{{- $image := false -}}
+{{- if not $destination.Host -}}
+    {{- $image = .Page.Resources.GetMatch (printf "*%s" (path.Base $destination.Path)) -}}
+{{- end -}}
+{{- $width := 0 -}}
+{{- $height := 0 -}}
+
+{{- if and $image (reflect.IsImageResourceWithMeta $image) -}}
+    {{- $width = $image.Width -}}
+    {{- $height = $image.Height -}}
+{{- else if and $image (reflect.IsImageResource $image) -}}
+    {{- $widthMatch := findRE `width="([0-9.]+)(px)?"` $image.Content 1 -}}
+    {{- $heightMatch := findRE `height="([0-9.]+)(px)?"` $image.Content 1 -}}
+    {{- if and $widthMatch $heightMatch -}}
+        {{- $width = replaceRE `^width="([0-9.]+)(px)?"$` "$1" (index $widthMatch 0) -}}
+        {{- $height = replaceRE `^height="([0-9.]+)(px)?"$` "$1" (index $heightMatch 0) -}}
+    {{- end -}}
+{{- end -}}
+
+{{- if and $image $width $height -}}
+<a href="{{ $image.RelPermalink }}" target="_blank" data-pswp-width="{{ $width }}" data-pswp-height="{{ $height }}"><img src="{{ $image.RelPermalink }}" alt="{{ .PlainText }}" width="{{ $width }}" height="{{ $height }}" loading="lazy"{{ with .Title }} title="{{ . }}"{{ end }}></a>
+{{- else -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- end -}}

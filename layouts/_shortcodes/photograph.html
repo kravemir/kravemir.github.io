@@ -11,8 +11,8 @@
 
 {{ $sizes := "(max-width: 600px) 360px, 600px"}}
 
-<a href="{{ $img.RelPermalink }}" target="_blank">
-    <figure class="page-image">
+<figure class="page-image">
+    <a href="{{ $img.RelPermalink }}" target="_blank" data-pswp-width="{{ $img.Width }}" data-pswp-height="{{ $img.Height }}">
         <div class="inner-container">
             <picture style="display: inherit">
                 <source type="image/webp"
@@ -37,5 +37,5 @@
               <p><i>{{- partial "photograph-info.html" $meta -}}</i></p>
             </div>
         </div>
-    </figure>
-</a>
+    </a>
+</figure>

@@ -1,0 +1,11 @@
+<script type="module">
+  import PhotoSwipeLightbox from "{{ "vendor/photoswipe/photoswipe-lightbox.esm.min.js" | relURL }}";
+
+  const lightbox = new PhotoSwipeLightbox({
+    gallery: ".post-content",
+    children: "a[data-pswp-width][data-pswp-height]",
+    pswpModule: () => import("{{ "vendor/photoswipe/photoswipe.esm.min.js" | relURL }}"),
+  });
+
+  lightbox.init();
+</script>

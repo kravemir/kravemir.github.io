@@ -10,8 +10,8 @@
 
     {{ $sizes := "(min-width: 640px) 200px, calc(50vw - 1rem)"}}
 
-    <a href="{{ $img.RelPermalink }}" target="_blank">
-        <figure class="page-image">
+    <figure class="page-image">
+        <a href="{{ $img.RelPermalink }}" target="_blank" data-pswp-width="{{ $img.Width }}" data-pswp-height="{{ $img.Height }}">
             <div class="inner-container">
                 <picture style="display: inherit">
                     <source type="image/webp"
@@ -33,8 +33,8 @@
                 </picture>
                 <div class="caption">{{ default $imgObject.alt $imgObject.caption }}</div>
             </div>
-        </figure>
-    </a>
+        </a>
+    </figure>
 {{ else }}
     {{ errorf "Missing image '%s'" $imgArg }}
 {{ end }}

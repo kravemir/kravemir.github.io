@@ -12,3 +12,4 @@ Read the entries in numeric order. Each file covers one topic and should stay br
 - [04 — Project listings](site-definition/04-project-listings.md)
 - [05 — Project theme, feel, and look](site-definition/05-project-theme-and-feel-and-look.md)
 - [06 — Site navigation](site-definition/06-site-navigation.md)
+- [07 — Image interactions](site-definition/07-image-interactions.md)
